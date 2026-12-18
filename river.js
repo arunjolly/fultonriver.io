@@ -140,8 +140,8 @@ function resize() {
 
 function drawRiver() {
   const small = mobile.matches;
-  const scroll = paused ? 0 : clamp(-hero.getBoundingClientRect().top / height);
-  const phase = time + 2.5*scroll;
+  const scroll = paused ? 0 : clamp(window.scrollY / height);
+  const phase = time + 4*scroll;
   context.clearRect(0,0,width,height);
   context.globalCompositeOperation = "lighter";
   context.strokeStyle = gradient;
@@ -155,9 +155,10 @@ function drawRiver() {
     const high = height*(peak + .09*Math.sin(11*x + phase*.53) + .09*(x-.81));
     const low = offset + amplitude*.42*wave;
     const mix = small ? 0 : lift;
-    spine[j] = low + mix*(high-low) - scroll*height*.16;
+    // Let the river linger as the headline scrolls away, clear of the focus links.
+    spine[j] = low + mix*(high-low) + scroll*amplitude*(.16 + mix*.7);
     spread[j] = small ? amplitude*.57 : amplitude*.42 + mix*(height*.185 - amplitude*.42);
-    twist[j] = x*8.6 + 1.45 + .63*Math.sin(phase*.66) + scroll*1.8;
+    twist[j] = x*8.6 + 1.45 + .63*Math.sin(phase*.66) + scroll*3.6;
   }
   for (let i=0; i<=116; i++) {
     const u = i/58-1;
@@ -211,3 +212,60 @@ if (context) {
   reduced.addEventListener("change",() => setPaused(reduced.matches));
   setPaused(paused);
 }
+
+// Use native scrolling throughout. Measure stationary parents before moving their
+// children so anchor destinations and the next frame's measurements stay stable.
+function setupScrollMotion() {
+  const headline = document.querySelector("#headline");
+  const drawing = document.querySelector(".drawing");
+  const sections = [
+    document.querySelector(".figure"),
+    ...areas,
+    document.querySelector(".bio"),
+    document.querySelector(".contact .wrap")
+  ];
+  const targets = sections.map(section => section.querySelector("summary, h2"));
+  let pending = false;
+
+  function renderScroll() {
+    pending = false;
+    if (reduced.matches) {
+      for (const element of [headline, drawing, ...targets]) {
+        element.style.removeProperty("transform");
+        element.style.removeProperty("opacity");
+      }
+      return;
+    }
+
+    const viewport = window.innerHeight;
+    const progress = clamp(Math.max(0,window.scrollY) / hero.clientHeight);
+    const tops = sections.map(section => section.getBoundingClientRect().top);
+    const figure = drawing.getBoundingClientRect();
+    const drift = clamp((viewport - (figure.top + figure.height/2)) / viewport);
+    headline.style.transform = "translateY(" + (-progress*65) + "px)";
+
+    for (let i = 0; i < targets.length; i++) {
+      const entered = clamp((viewport - tops[i]) / (viewport*.33));
+      const remaining = (1-entered)**2;
+      targets[i].style.transform = "translateY(" + remaining*(mobile.matches ? 26 : 42) + "px)";
+      targets[i].style.opacity = 1 - .85*remaining;
+    }
+
+    if (!mobile.matches) {
+      drawing.style.transform = "rotate(" + (drift-.5)*54 + "deg) scale(" + (.84 + drift*.22) + ")";
+    }
+  }
+
+  function schedule() {
+    if (pending || reduced.matches) return;
+    pending = true;
+    requestAnimationFrame(renderScroll);
+  }
+  window.addEventListener("scroll",schedule,{passive:true});
+  window.addEventListener("resize",schedule);
+  window.addEventListener("pageshow",schedule);
+  reduced.addEventListener("change",renderScroll);
+  new ResizeObserver(schedule).observe(document.querySelector("main"));
+  renderScroll();
+}
+setupScrollMotion();
