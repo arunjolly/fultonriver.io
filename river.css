@@ -47,6 +47,23 @@ header {
 .bar, footer, .sectors, .sector-links { justify-content: space-between }
 .bar { height: var(--bar); border-bottom: 1px solid var(--line) }
 .brand { font-weight: 700; letter-spacing: -.05em; font-size: clamp(19px,1.75vw,28px); gap: 14px }
+header .brand {
+  font: 600 clamp(13px,1.45vw,16px)/1.5 "SFMono-Regular", Consolas, monospace;
+  letter-spacing: .135em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  gap: .9em;
+}
+header .mark { width: 2em; height: 1.2em }
+@media (max-width: 680px) {
+  header .brand { font-size: clamp(11px,3.2vw,14px); letter-spacing: .085em; gap: .7em }
+}
+@media (max-width: 430px) {
+  header .outline { padding-inline: .85em; font-size: clamp(12px,3vw,13px); gap: .65em }
+}
+@media (max-width: 345px) {
+  header .brand { letter-spacing: .04em; gap: .55em }
+}
 .mark {
   width: 1.65em;
   height: 1em;
