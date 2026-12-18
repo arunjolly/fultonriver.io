@@ -7,185 +7,538 @@
     <title>Fulton River Partners | Recruiting &amp; Executive Search</title>
     <meta name="description" content="Fulton River Partners recruits specialists, team leads and executives for startups and established companies across hard tech, manufacturing, operations and business development.">
     <link rel="icon" href="favicon-equals.svg" type="image/svg+xml">
-    <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="river.css">
-    <script src="river.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap');
+    #fr-orbit {container-type:inline-size;background:#060914;color:#f5f7ff;font:500 15px/1.5 Manrope,sans-serif;--line:#abc3ff33;--grad:linear-gradient(105deg,#48adff,#835fff 53%,#ed66cd);color-scheme:dark}
+    #fr-orbit * {box-sizing:border-box}
+
+    html,body {margin:0;background:#040711;color-scheme:dark}
+    #fr-orbit .screen {--ht:max(510px,100svh);overflow-anchor:none}
+    #fr-orbit .path {height:calc(3 * var(--ht));position:relative}
+    #fr-orbit .role {font-size:clamp(13px,1.3cqw,17px);margin-top:16px;display:flex;align-items:center;gap:12px;line-height:1.35;min-height:2.7em;color:#e0e9ff}
+    #fr-orbit .role[hidden] {display:none}
+    #fr-orbit .role small {color:#99caff;font:500 10px/1.4 monospace;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+    #fr-orbit .role + .actions {margin-top:8px}
+    #fr-orbit button:focus-visible,#fr-orbit a:focus-visible {outline:2px solid #99caff;outline-offset:4px}
+    #fr-orbit .frame {isolation:isolate;position:sticky;top:0;overflow:hidden;height:var(--ht);display:flex;flex-direction:column;padding-inline:5.2%;background:radial-gradient(ellipse at 80% 49%,#1d1b42 0%,#0d1530 23%,transparent 54%),#060914}
+    #fr-orbit header,#fr-orbit nav,#fr-orbit .word,#fr-orbit .cta,#fr-orbit .actions,#fr-orbit footer,#fr-orbit .tag,#fr-orbit .choices {display:flex;align-items:center}
+    #fr-orbit header,#fr-orbit footer {flex:none;justify-content:space-between;z-index:2}
+    #fr-orbit header {height:clamp(68px,8.3cqw,90px);border-bottom:1px solid var(--line)}
+    #fr-orbit button,#fr-orbit a {display:inline-flex;align-items:center;justify-content:center;color:inherit;font:inherit;text-decoration:none;cursor:pointer;background:none;border:none;padding:0;transition:color .2s}
+    #fr-orbit button:hover,#fr-orbit a:hover {color:#a9d6ff}
+    #fr-orbit .word {font:600 clamp(13px,1.45cqw,16px)/1.5 'SFMono-Regular',Consolas,monospace;letter-spacing:.135em;text-transform:uppercase;gap:.9em;white-space:nowrap}
+    #fr-orbit .word:before {content:'';width:2em;height:1.2em;background:var(--grad);clip-path:polygon(0 0,100% 0,100% 26%,0 26%,0 74%,100% 74%,100% 100%,0 100%)}
+    #fr-orbit nav {gap:3.4cqw;font-size:clamp(12px,1.43cqw,15px)}
+    #fr-orbit .cta {border:1px solid #aec4f599;border-radius:99px;gap:1.3cqw;min-height:clamp(38px,4.45cqw,48px);padding:0 1.45em;font-weight:600;white-space:nowrap}
+    #fr-orbit .cta:hover {border-color:#e6edff;color:#fff}
+    #fr-orbit svg {height:1.18em;width:1.18em;stroke:currentColor;fill:none;stroke-width:1.65}
+    #fr-orbit .art,#fr-orbit .wave {position:absolute;pointer-events:none;z-index:-1}
+    #fr-orbit .wave {width:100%;height:100%;inset:0}
+    #fr-orbit .art {width:100%;height:100%;inset:0}
+    #fr-orbit .text {flex:1;position:relative;display:flex;align-items:center}
+    #fr-orbit article {position:absolute;left:0;width:57%;opacity:0;pointer-events:none}
+    #fr-orbit article:first-child {opacity:1;pointer-events:auto}
+    #fr-orbit h1,#fr-orbit h2,#fr-orbit p {margin:0;text-align:left;text-wrap:initial}
+    #fr-orbit .tag {font:500 clamp(10px,1.1cqw,12px)/1.5 'SFMono-Regular',Consolas,monospace;letter-spacing:.135em;color:#99caff;gap:1em;text-transform:uppercase;margin-bottom:1.9cqw}
+    #fr-orbit .tag:before {content:'';width:3.35em;height:2px;background:var(--grad)}
+    #fr-orbit h1,#fr-orbit h2 {font:500 min(6.45cqw,74px)/1.06 Manrope,sans-serif;color:inherit;letter-spacing:-.068em}
+    #fr-orbit article:last-child h2 {font-size:min(5.4cqw,62px)}
+    @container(min-width:1140px){
+      #fr-orbit .actions {margin-top:34px}
+      #fr-orbit .tag {margin-bottom:18px}
+      #fr-orbit .desc {margin-top:23px}
+    }
+    #fr-orbit em {font:italic 400 1.06em/1.02 'Instrument Serif',Georgia,serif;letter-spacing:-.04em;padding-right:.07em;background:linear-gradient(106deg,#e1efff,#91d3ff 35%,#b7a1ff 75%,#f6adf2);background-clip:text;-webkit-background-clip:text;color:transparent}
+    #fr-orbit .desc {font-size:clamp(14px,1.65cqw,18px);line-height:1.6;color:#c3cee1;letter-spacing:-.015em;max-width:min(25em,45cqw);margin-top:2.25cqw;text-wrap:pretty}
+    #fr-orbit .actions {gap:2.85cqw;font-size:clamp(12px,1.42cqw,15px);margin-top:3.5cqw}
+    #fr-orbit .actions .cta {min-height:clamp(42px,5.1cqw,54px);background:linear-gradient(110deg,#2865ea,#6745e6 55%,#ab36ad);box-shadow:0 6px 32px #5457ee3d;border-color:#ffffff36}
+    #fr-orbit .actions .cta:hover {filter:brightness(1.13)}
+    #fr-orbit .jump {gap:.6em;font-weight:600;min-height:42px}
+    #fr-orbit footer {border-top:1px solid var(--line);height:clamp(68px,8cqw,84px);gap:3.2cqw}
+    #fr-orbit .choices {flex:1;justify-content:space-between;gap:1.2cqw}
+    #fr-orbit .choices button {gap:.7em;font-size:clamp(12px,1.52cqw,16px);letter-spacing:-.025em;text-align:left;line-height:1.25;min-height:44px}
+    #fr-orbit .choices small {font:11px monospace;color:#99adc9}
+    #fr-orbit .choices button[aria-pressed=true] {color:#9dd5ff}
+    #fr-orbit .play {position:relative;flex:none;width:41px;height:41px;border:1px solid #c3d8ff5c;border-radius:50%}
+    #fr-orbit .play svg {height:18px;width:18px;fill:currentColor;stroke:none}
+    #fr-orbit .play svg:last-child,#fr-orbit .play[aria-pressed=true] svg:first-child {display:none}
+    #fr-orbit .play[aria-pressed=true] svg:last-child {display:block}
+    #fr-orbit .progress {position:absolute;bottom:0;left:0;width:100%;height:2px;background:var(--grad);transform-origin:left;transform:scaleX(0)}
+    @container(max-width:680px){
+      #fr-orbit .screen {--ht:max(560px,100svh)}
+      #fr-orbit header {height:64px}
+      #fr-orbit nav button {display:none}
+      #fr-orbit .word {font-size:clamp(11px,3.2cqw,14px);letter-spacing:.085em;gap:.7em}
+      #fr-orbit .cta {padding:0 1.1em;gap:.65em}
+      #fr-orbit nav .cta {padding:0 .85em;font-size:clamp(11px,3cqw,14px)}
+      #fr-orbit .frame {background:radial-gradient(ellipse at 59% 68%,#1d1b42,#0d1530 20%,transparent 50%),#060914}
+      #fr-orbit .text {align-items:flex-start}
+      #fr-orbit article {top:clamp(23px,6cqw,38px);width:100%}
+      #fr-orbit h1,#fr-orbit h2 {font-size:min(10.7cqw,51px)}
+      #fr-orbit article:last-child h2 {font-size:min(9cqw,44px)}
+      #fr-orbit .tag {font-size:10px;margin-bottom:12px;letter-spacing:.1em}
+      #fr-orbit .desc {font-size:clamp(13px,3.5cqw,16px);max-width:28em;margin-top:14px;line-height:1.48}
+      #fr-orbit .actions {margin-top:18px;gap:4cqw;font-size:clamp(11px,3.1cqw,14px)}
+      #fr-orbit footer {height:86px;gap:1cqw}
+      #fr-orbit .choices {display:grid;grid-template-columns:repeat(3,max-content);justify-content:space-between;gap:0 1cqw}
+      #fr-orbit .choices button {min-height:38px;justify-content:start;font-size:clamp(11px,3.2cqw,15px);gap:.36em}
+      #fr-orbit .choices small {font-size:9px}
+      #fr-orbit .choices button:last-child {grid-column:1/-1}
+      #fr-orbit .play {width:36px;height:36px}
+    }
+    @media(max-height:660px) {
+      #fr-orbit header,#fr-orbit footer {height:64px}
+      #fr-orbit h1,#fr-orbit h2 {font-size:min(6.45cqw,10svh)}
+      #fr-orbit article:last-child h2 {font-size:min(5.4cqw,9svh)}
+      #fr-orbit .desc,#fr-orbit .actions {margin-top:16px}
+      #fr-orbit .tag {margin-bottom:12px}
+      #fr-orbit .role {margin-top:8px}
+    }
+    @media(max-width:680px) and (max-height:660px) {
+      #fr-orbit footer {height:82px}
+      #fr-orbit h1,#fr-orbit h2 {font-size:min(10.7cqw,42px)}
+      #fr-orbit article:last-child h2 {font-size:min(9cqw,40px)}
+    }
+    @media(min-width:681px) and (max-height:509px), (max-width:680px) and (max-height:559px) {
+      #fr-orbit .frame {top:calc(100svh - var(--ht))}
+    }
+    @media(max-width:680px) {
+      #fr-orbit .role {margin-top:8px;gap:8px}
+      #fr-orbit .role + .actions {margin-top:0}
+      #fr-orbit .choices button {min-height:42px}
+      #fr-orbit .play {width:42px;height:42px}
+    }
+    @media(max-width:360px) {
+      #fr-orbit .choices small {display:none}
+    }
+    @media(max-width:680px) and (max-height:619px) {
+      #fr-orbit article {top:15px}
+      #fr-orbit .desc,#fr-orbit .actions {margin-top:10px}
+      #fr-orbit .desc {font-size:13px}
+    }
+    @media(scripting:none) {
+      #fr-orbit .path {height:auto}
+      #fr-orbit .frame {position:static;height:auto}
+      #fr-orbit .text {display:block}
+      #fr-orbit article {position:static;opacity:1;pointer-events:auto;width:100%;margin-block:48px}
+      #fr-orbit .play,#fr-orbit .choices,#fr-orbit button.jump,#fr-orbit nav button {display:none}
+    }
+    @container(max-width:345px){
+      #fr-orbit .word {letter-spacing:.04em;gap:.55em}
+    }
+  </style>
   </head>
-  <body id="top">
-    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
-    </svg>
-    <header>
-      <div class="wrap bar">
-        <a class="brand" href="#top"><span class="mark"></span>Fulton River Partners</a>
-        <nav aria-label="Main">
-          <a href="#focus">Our focus</a>
-          <a href="#about">About</a>
-          <a class="pill outline" href="https://calendar.app.google/fuN5ejvMGTbR45c88" target="_blank" rel="noopener noreferrer">Book a call <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        </nav>
-      </div>
-    </header>
-    <main>
-      <section class="hero" aria-labelledby="headline">
-        <canvas id="river" aria-hidden="true"></canvas>
-        <div class="wrap stage">
-          <div class="intro">
-            <p class="eyebrow">Recruiting &amp; Executive Search</p>
-            <h1 id="headline">Hire the people<br><em>who build what&rsquo;s next.</em></h1>
-            <p class="lead">We help startups and established companies hire technical specialists, team leads and executives.</p>
+  <body id="fr-orbit">
+  <div class="screen" role="region" aria-label="Fulton River Partners">
+    <div class="path">
+      <div class="frame">
+        <canvas class="wave" aria-hidden="true"></canvas>
+        <canvas class="art" aria-hidden="true"></canvas>
+        <header>
+          <button class="word" data-page="0">Fulton River Partners</button>
+          <nav>
+            <button data-page="1">Our focus</button>
+            <button data-page="2">About</button>
+            <a class="cta" target="_blank" rel="noopener" href="https://calendar.app.google/fuN5ejvMGTbR45c88">Book a call <svg viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+          </nav>
+        </header>
+        <main class="text">
+          <article>
+            <p class="tag">Recruiting &amp; executive search</p>
+            <h1>Hire the people<br><em>who build what&rsquo;s next.</em></h1>
+            <p class="desc">We help startups and established companies hire technical specialists, team leads and executives.</p>
             <div class="actions">
-              <a class="pill solid" href="https://calendar.app.google/fuN5ejvMGTbR45c88" target="_blank" rel="noopener noreferrer">Schedule an intro <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-              <a class="explore" href="#focus">Explore our focus <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+              <a class="cta" target="_blank" rel="noopener" href="https://calendar.app.google/fuN5ejvMGTbR45c88">Schedule an intro <svg viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+              <button class="jump" data-page="1">Explore our focus <svg viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></button>
             </div>
+          </article>
+          <article>
+            <p class="tag">Our focus</p>
+            <h2>From specialist<br><em>to the C-suite.</em></h2>
+            <p class="desc">We recruit across hard tech, startups, manufacturing, operations and business development.</p>
+            <div class="role" hidden><small>Example role</small><span></span></div>
+            <div class="actions"><button class="jump" data-page="2">About Fulton River <svg viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></button></div>
+          </article>
+          <article>
+            <p class="tag">About Fulton River</p>
+            <h2>20 years in recruiting.<br><em>Both sides of the search.</em></h2>
+            <p class="desc">Arun Jolly brings in-house experience at Tesla and Hermeus together with two decades in recruiting across company and agency teams.</p>
+            <div class="actions"><a class="jump" href="https://www.linkedin.com/in/arunjolly" target="_blank" rel="noopener">Meet Arun on LinkedIn <svg viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button class="jump" data-page="0">Back to top <svg viewBox="0 0 24 24"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></button></div>
+          </article>
+        </main>
+        <footer>
+          <div class="choices">
+            <button><small>01</small>Hard tech</button>
+            <button><small>02</small>Startups</button>
+            <button><small>03</small>Manufacturing</button>
+            <button><small>04</small>Operations &amp; Business Development</button>
           </div>
-          <div class="sectors">
-            <div class="sector-links" aria-label="Explore focus areas">
-              <a href="#hard-tech"><span>01</span>Hard tech</a>
-              <a href="#startups"><span>02</span>Startups</a>
-              <a href="#manufacturing"><span>03</span>Manufacturing</a>
-              <a href="#operations"><span>04</span>Operations &amp; Business Development</a>
-            </div>
-            <button type="button" class="motion" hidden aria-label="Pause animation">
-              <svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause" d="M7 4v12m6-12v12"/><path class="play" d="M6 4l10 6-10 6Z"/></svg>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <section class="wrap focus" id="focus" aria-labelledby="areas-title">
-        <div class="figure">
-          <p class="eyebrow">Our focus</p>
-          <h2 id="areas-title">From specialist<br><em>to the C-suite.</em></h2>
-          <svg class="drawing" aria-hidden="true" viewBox="-210 -135 420 270">
-            <defs>
-              <linearGradient id="spectrum" gradientUnits="userSpaceOnUse" x1="-170" y1="0" x2="175" y2="60">
-                <stop stop-color="#42d5ff"/><stop offset=".54" stop-color="#8a79ff"/><stop offset="1" stop-color="#fb7ada"/>
-              </linearGradient>
-            </defs>
-            <g stroke="url(#spectrum)" stroke-width=".8" fill="none" id="contours"></g>
-          </svg>
-        </div>
-        <div class="areas">
-          <details id="hard-tech" open>
-            <summary><span>01</span>Hard tech</summary>
-            <p>Taking a prototype into the field? We find engineers and technical leaders who have built, tested and shipped complex products.</p>
-            <div class="roles">
-              <h3>Example roles</h3>
-              <ul>
-                <li>Robotics Lead</li>
-                <li>Controls Engineer</li>
-                <li>VP of Engineering</li>
-                <li>Autonomy Engineer</li>
-                <li>Mechanical Design Engineer</li>
-                <li>Embedded Software Engineer</li>
-                <li>Flight Test Engineer</li>
-                <li>Computer Vision Engineer</li>
-                <li>Avionics Lead</li>
-                <li>Electrical Engineer</li>
-                <li>Systems Integration Lead</li>
-                <li>Propulsion Engineer</li>
-                <li>Technical Program Manager</li>
-                <li>Director of Hardware</li>
-                <li>Chief Engineer</li>
-              </ul>
-            </div>
-          </details>
-          <details id="startups">
-            <summary><span>02</span>Startups</summary>
-            <p>We help founders make their first hires and bring in leaders who can build a team while still doing the work.</p>
-            <div class="roles">
-              <h3>Example roles</h3>
-              <ul>
-                <li>Founding Engineer</li>
-                <li>Head of Sales</li>
-                <li>Chief of Staff</li>
-                <li>Product Designer</li>
-                <li>Founding Account Executive</li>
-                <li>Head of Product</li>
-                <li>Full-Stack Engineer</li>
-                <li>Head of Growth</li>
-                <li>Customer Success Lead</li>
-                <li>Product Marketing Manager</li>
-                <li>Head of Finance</li>
-                <li>Engineering Manager</li>
-                <li>Head of People</li>
-                <li>VP of Revenue</li>
-                <li>Chief Technology Officer</li>
-              </ul>
-            </div>
-          </details>
-          <details id="manufacturing">
-            <summary><span>03</span>Manufacturing</summary>
-            <p>From a pilot line to a full plant, we recruit the people who design production processes, lead shifts and improve quality.</p>
-            <div class="roles">
-              <h3>Example roles</h3>
-              <ul>
-                <li>Manufacturing Engineer</li>
-                <li>Metal Fabrication Lead</li>
-                <li>Plant Director</li>
-                <li>CNC Programmer</li>
-                <li>Welding Engineer</li>
-                <li>Production Supervisor</li>
-                <li>Tooling Designer</li>
-                <li>Automation Engineer</li>
-                <li>Quality Manager</li>
-                <li>Shipyard Production Engineer</li>
-                <li>Process Engineer</li>
-                <li>Machine Shop Manager</li>
-                <li>Production Scheduler</li>
-                <li>Supplier Quality Engineer</li>
-                <li>VP of Manufacturing</li>
-              </ul>
-            </div>
-          </details>
-          <details id="operations">
-            <summary><span>04</span>Operations &amp; Business Development</summary>
-            <p>We recruit people who open new sites, manage suppliers, win contracts and build lasting customer relationships.</p>
-            <div class="roles">
-              <h3>Example roles</h3>
-              <ul>
-                <li>Head of Strategic Business Development</li>
-                <li>Metal Fabrication BD</li>
-                <li>Director of Operations</li>
-                <li>Strategic Partnerships Manager</li>
-                <li>Supply Chain Director</li>
-                <li>Industrial Sales Manager</li>
-                <li>Business Operations Lead</li>
-                <li>Director of Business Development</li>
-                <li>Procurement Manager</li>
-                <li>Commercial Strategy Lead</li>
-                <li>Director of Logistics</li>
-                <li>Regional Sales Director</li>
-                <li>General Manager</li>
-                <li>VP of Business Development</li>
-                <li>Chief Operating Officer</li>
-              </ul>
-            </div>
-          </details>
-        </div>
-      </section>
-
-      <section class="about" id="about" aria-labelledby="about-title">
-        <div class="wrap bio">
-          <p class="eyebrow">About Fulton River</p>
-          <div>
-            <h2 id="about-title">20 years in recruiting.<br><em>Both sides of the search.</em></h2>
-            <p class="lead">Arun Jolly brings in-house experience at Tesla and Hermeus together with two decades in recruiting across company and agency teams.</p>
-            <a class="inline" href="https://www.linkedin.com/in/arunjolly" target="_blank" rel="noopener">Meet Arun on LinkedIn <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          </div>
-        </div>
-      </section>
-      <section class="contact">
-        <div class="wrap">
-          <h2>Who do you <em>need next?</em></h2>
-          <a class="pill solid" href="https://calendar.app.google/fuN5ejvMGTbR45c88" target="_blank" rel="noopener noreferrer">Book a call <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        </div>
-      </section>
-    </main>
-    <footer class="wrap">
-      <a class="brand" href="#top"><span class="mark"></span>Fulton River Partners</a>
-      <a href="#top">Back to top <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></a>
-    </footer>
-  </body>
+          <button class="play" aria-label="Play page tour" title="Play page tour" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+          </button>
+        </footer>
+        <div class="progress"></div>
+      </div>
+    </div>
+  </div>
+<script>
+(()=>{
+  const root=document.getElementById('fr-orbit');
+  const $=s=>root.querySelector(s), all=s=>Array.from(root.querySelectorAll(s));
+  const screen=document.scrollingElement, art=$('.art'), wave=$('.wave'), ctx=art.getContext('2d'), river=wave.getContext('2d');
+  const play=$('.play'), pages=all('article'), sectors=all('.choices button');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const roles = {
+    "hard-tech": [
+      "Robotics Lead",
+      "Controls Engineer",
+      "VP of Engineering",
+      "Autonomy Engineer",
+      "Mechanical Design Engineer",
+      "Embedded Software Engineer",
+      "Flight Test Engineer",
+      "Computer Vision Engineer",
+      "Avionics Lead",
+      "Electrical Engineer",
+      "Systems Integration Lead",
+      "Propulsion Engineer",
+      "Technical Program Manager",
+      "Director of Hardware",
+      "Chief Engineer"
+    ],
+    "startups": [
+      "Founding Engineer",
+      "Head of Sales",
+      "Chief of Staff",
+      "Product Designer",
+      "Founding Account Executive",
+      "Head of Product",
+      "Full-Stack Engineer",
+      "Head of Growth",
+      "Customer Success Lead",
+      "Product Marketing Manager",
+      "Head of Finance",
+      "Engineering Manager",
+      "Head of People",
+      "VP of Revenue",
+      "Chief Technology Officer"
+    ],
+    "manufacturing": [
+      "Manufacturing Engineer",
+      "Metal Fabrication Lead",
+      "Plant Director",
+      "CNC Programmer",
+      "Welding Engineer",
+      "Production Supervisor",
+      "Tooling Designer",
+      "Automation Engineer",
+      "Quality Manager",
+      "Shipyard Production Engineer",
+      "Process Engineer",
+      "Machine Shop Manager",
+      "Production Scheduler",
+      "Supplier Quality Engineer",
+      "VP of Manufacturing"
+    ],
+    "operations": [
+      "Head of Strategic Business Development",
+      "Metal Fabrication BD",
+      "Director of Operations",
+      "Strategic Partnerships Manager",
+      "Supply Chain Director",
+      "Industrial Sales Manager",
+      "Business Operations Lead",
+      "Director of Business Development",
+      "Procurement Manager",
+      "Commercial Strategy Lead",
+      "Director of Logistics",
+      "Regional Sales Director",
+      "General Manager",
+      "VP of Business Development",
+      "Chief Operating Officer"
+    ]
+  };
+  const keys=Object.keys(roles);
+  const pi=Math.PI, tau=2*pi, {sin,cos}=Math;
+  const clamp=x=>Math.max(0,Math.min(1,x)), smooth=x=>clamp(x)**2*(3-2*clamp(x));
+  const copy=[
+    'Taking a prototype into the field? We find engineers and technical leaders who have built, tested and shipped complex products.',
+    'We help founders make their first hires and bring in leaders who can build a team while still doing the work.',
+    'From a pilot line to a full plant, we recruit the people who design production processes, lead shifts and improve quality.',
+    'We recruit people who open new sites, manage suppliers, win contracts and build lasting customer relationships.'
+  ];
+  let area=0,w,h,phone,frame,playing=false,track=null;
+  let seed=1776;
+  const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+  const stars=Array.from({length:1230},()=>[rand(),rand(),rand()**3,rand()]);
+  const field=Float32Array.from({length:65536},rand);
+  function noise(x,y){
+    const X=Math.floor(x), Y=Math.floor(y);
+    x-=X;y-=Y;
+    x*=x*(3-2*x);y*=y*(3-2*y);
+    const i=(X&255)+(Y&255)*256;
+    return (field[i]*(1-x)+field[i+1&65535]*x)*(1-y)+(field[i+256&65535]*(1-x)+field[i+257&65535]*x)*y;
+  }
+  function glow(g,x,y,r,color,amount,ratio=1){
+    g.save();g.translate(x,y);g.scale(1,ratio);
+    const a=g.createRadialGradient(0,0,0,0,0,r);
+    a.addColorStop(0,'rgba('+color+','+clamp(amount)+')');
+    a.addColorStop(.32,'rgba('+color+','+clamp(amount*.39)+')');
+    a.addColorStop(1,'rgba('+color+',0)');
+    g.fillStyle=a;g.fillRect(-r,-r,2*r,2*r);g.restore();
+  }
+  function sky(){
+    river.fillStyle='#040711';river.fillRect(0,0,w,h);
+    glow(river,w*.87,h*.43,w*.61,'36,57,124',.43);
+    glow(river,w*.58,h*.75,w*.45,'70,41,147',.24);
+    for(const [x,y,z,a] of stars){
+      river.fillStyle='rgba(201,219,255,'+(.06+.45*a)*(.45+.55*x)+')';
+      river.fillRect(x*w,y*h,.47+z,.47+z);
+    }
+  }
+  // A rotating equirectangular texture with cloud banks and clusters of lights.
+  const W=1536,H=768, surface=new Uint8Array(W*H),lights=new Uint8Array(W*H);
+  function texture(){
+    for(let y=0,i=0;y<H;y++){
+      for(let x=0;x<W;x++,i++){
+        let u=x/84,v=y/72;
+        const land=noise(u*.59,v*.59)*.67+noise(u*1.9,v*1.9)*.23+noise(u*6,v*6)*.10;
+        const warp=noise(u,v)*1.35;
+        u+=noise(u+4,v)*.9;v+=warp*.67;
+        let cloud=0,k=.54;
+        for(let o=0;o<7;o++){
+          cloud+=noise(u,v)*k;
+          const nx=u*1.78-v*1.15;
+          v=v*1.78+u*1.15;u=nx;k*=.53;
+        }
+        surface[i]=Math.min(255,13+27*land+22*smooth((land-.49)*19)+172*smooth((cloud-.46)*2.9)+rand()*12);
+        if(land>.49&&land<.65&&rand()<.012&&cloud<.67){
+          const size=rand()**4;
+          for(let n=0;n<4+size*85;n++){
+            const r=rand()**2*(3+size*17),a=rand()*tau;
+            const j=i+Math.round(r*cos(a))+W*Math.round(r*sin(a)*.6);
+            lights[j]=Math.min(255,(lights[j]||0)+rand()*188);
+          }
+        }
+      }
+    }
+  }
+  const globe=document.createElement('canvas'),gc=globe.getContext('2d');
+  const N=window.innerWidth<=680?640:960,D=N*N;
+  globe.width=globe.height=N;
+  const image=gc.createImageData(N,N),pixels=image.data;
+  const uv=new Int32Array(D),shade=new Float32Array(D),haze=new Float32Array(D),bloom=new Float32Array(D);
+  function project(){
+    for(let j=0,p=0;j<N;j++){
+      const y=(j+.5)*2/N-1,lat=Math.floor((.5+Math.asin(y)/pi)*H)*W;
+      for(let i=0;i<N;i++,p++){
+        const x=(i+.5)*2/N-1,z2=1-x*x-y*y;
+        if(z2<0)continue;
+        const z=Math.sqrt(z2),sun=-.58*x-.815*y;
+        uv[p]=lat+Math.floor((.5+Math.atan2(x,z)/tau)*W);
+        const lum=clamp(sun*.87-z*.94);
+        shade[p]=lum*lum*1.18+.036;
+        haze[p]=Math.exp(-z*6.5)*(.25+Math.max(0,sun)*1.3);
+        bloom[p]=Math.exp(-z*22)*Math.max(0,sun);
+        pixels[p*4+3]=255;
+      }
+    }
+  }
+  let lastShift=-1;
+  function spin(t){
+    const shift=Math.round((t-.8)*145);
+    if(lastShift===shift)return;
+    lastShift=shift;
+    for(let i=0;i<D;i++){
+      if(!shade[i])continue;
+      const p=i*4,j=uv[i]+shift;
+      const fog=haze[i],blue=bloom[i],sun=shade[i];
+      const tex=surface[j]*sun,city=lights[j]*(.92-sun)*.95;
+      pixels[p]=3+tex*.66+city+fog*29+blue*106;
+      pixels[p+1]=6+tex*.99+city*.70+fog*109+blue*121;
+      pixels[p+2]=18+tex*1.38+city*.39+fog*246+blue*178+sun*39;
+    }
+    gc.putImageData(image,0,0);
+  }
+  function orbit(t){
+    if(!w||!h)return;
+    ctx.clearRect(0,0,w,h);
+    const zoom=1;
+    const a=smooth(t),b=smooth(t-1);
+    const R=phone? Math.min(w*.74,h*.48):Math.min(w*.385,h*.68);
+    const r=R*(1.11-.65*a+1.16*b);
+    const X=phone?w*(.78-.23*a+.06*b):w*(.983-.215*a+.25*b);
+    const Y=phone?h*(1.085-.405*a+.586*b)+Math.max(0,700-h)*.42*(a-b):h*(.9-.41*a+.76*b);
+    const angle=(phone ? .36:0)+.39*a+.58*b-.33*sin(t*pi);
+    const light=-2.19+angle;
+    const sx=X+r*cos(light),sy=Y+r*sin(light);
+    for(const [x,y,z,k] of stars){
+      if(z<.15)continue;
+      const depth=1/(1+z*zoom*t*.46);
+      const px=w*(.78+(x*1.8-1.18)*depth+.09*t*z),py=h*(.5+(y*2.2-1.1)*depth-.13*t*z);
+      const size=(.34+z*z)*depth;
+      ctx.fillStyle='rgba(202,224,255,'+(k*.75+.18)+')';
+      ctx.beginPath();ctx.arc(px,py,size,0,tau);ctx.fill();
+      if(k>.87&&z>.63)glow(ctx,px,py,size*6,'159,190,255',.52);
+    }
+    ctx.save();ctx.translate(X,Y);ctx.rotate(angle);
+    const halo=ctx.createRadialGradient(0,0,r*.99,0,0,r*1.32);
+    for(const [n,col] of [[0,'#8deaff'],[.04,'#48a3ffe8'],[.09,'#3878fd88'],[.22,'#366cf044'],[.54,'#4859e016'],[1,'#5352ff00']])halo.addColorStop(n,col);
+    ctx.fillStyle=halo;ctx.beginPath();ctx.arc(0,0,r*1.32,0,tau);ctx.fill();
+    const tracks=[[-.43,.285,1.39],[-.51,.32,1.52]];
+    function drawTrails(front){
+      for(let i=0;i<tracks.length;i++){
+        const [tilt,ratio,rad]=tracks[i],q=rad*r;
+        ctx.save();ctx.rotate(tilt-angle*.61);
+        const gradient=ctx.createLinearGradient(-q,0,q,0);
+        gradient.addColorStop(0,'#84ccff14');gradient.addColorStop(.42,'#93cfff86');gradient.addColorStop(.85,'#cca3ff95');gradient.addColorStop(1,'#ecacff15');
+        ctx.strokeStyle=gradient;ctx.lineWidth=i?.6:.94;ctx.globalAlpha=i?.53:.88;
+        ctx.beginPath();ctx.ellipse(0,0,q,q*ratio,0,front?0:pi,front?pi:tau);ctx.stroke();
+        const phase=(2.04+i*2.36-t*(1.95+i*.27)*zoom+tau)%tau;
+        if((sin(phase)>0)===front){
+          const x=q*cos(phase),y=q*ratio*sin(phase);
+          ctx.globalAlpha=1;
+          glow(ctx,x,y,15,'125,168,255',.7);
+          ctx.fillStyle='#edf8ff';ctx.beginPath();ctx.arc(x,y,front?2.3:1.5,0,tau);ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
+    drawTrails(false);
+    spin(t);ctx.drawImage(globe,-r,-r,r*2,r*2);
+    ctx.beginPath();ctx.arc(0,0,r,pi,1.65*pi);ctx.lineWidth=1.15;ctx.strokeStyle='#b5eaffcb';ctx.stroke();
+    drawTrails(true);
+    ctx.restore();
+    const strength=(.98-.6*a+.39*b);
+    ctx.globalCompositeOperation='lighter';
+    glow(ctx,sx,sy,r*.54,'91,119,255',.52*strength);
+    glow(ctx,sx,sy,r*.21,'174,142,255',.66*strength);
+    glow(ctx,sx,sy,r*.10,'255,203,179',.92*strength);
+    glow(ctx,sx,sy,r*.039,'255,241,235',strength);
+    glow(ctx,sx,sy,r*.51,'174,174,252',.58*strength,.018);
+    ctx.globalCompositeOperation='source-over';
+    const veil=phone?ctx.createLinearGradient(0,0,0,h):ctx.createLinearGradient(0,0,w,0);
+    veil.addColorStop(0,'#040711bd');veil.addColorStop(.38,'#04071190');veil.addColorStop(phone ? .61:.67,'#04071100');
+    ctx.fillStyle=veil;ctx.fillRect(0,0,w,h);
+    const foot=ctx.createLinearGradient(0,h*.71,0,h);
+    foot.addColorStop(0,'#04071100');foot.addColorStop(.68,'#040711b0');foot.addColorStop(1,'#040711fa');
+    ctx.fillStyle=foot;ctx.fillRect(0,0,w,h);
+  }
+  function distance(){return Math.max(1,screen.scrollHeight-window.innerHeight)}
+  function position(){return 2*clamp(window.scrollY/distance())}
+  function render(){
+    const t=position(), nearest=Math.round(t);
+    updateRoleTimer(nearest===1);
+    pages.forEach((p,j)=>{
+      const d=j-t,a=1-smooth((Math.abs(d)-.31)/.24);
+      p.style.opacity=j===nearest?Math.max(.55,a):0;
+      p.style.transform='translateY('+(reduced.matches?0:Math.max(-1,Math.min(1,d))*h*.105)+'px)';
+      p.inert=j!==nearest;
+      p.style.pointerEvents=p.inert?'none':'auto';
+    });
+    sectors.forEach((el,i)=>el.setAttribute('aria-pressed',nearest===1&&i===area));
+    $('.progress').style.transform='scaleX('+t/2+')';
+    if(ctx&&river)orbit(reduced.matches?0:t);
+  }
+  function resize(){
+    const dpr=Math.min(2,devicePixelRatio,2400/Math.max(1,wave.clientWidth));
+    w=wave.clientWidth;h=wave.clientHeight;
+    if(!w||!h)return;
+    phone=w<=680;
+    if(!ctx||!river){render();return}
+    for(const el of [art,wave]){
+      el.width=Math.ceil(el.clientWidth*dpr);
+      el.height=Math.ceil(el.clientHeight*dpr);
+      el.getContext('2d').setTransform(dpr,0,0,dpr,0,0);
+    }
+    sky();
+    render();
+  }
+  function stop(){
+    playing=false;track=null;
+    play.setAttribute('aria-pressed','false');play.title='Play page tour';play.setAttribute('aria-label',play.title);
+  }
+  function tick(now){
+    frame=0;
+    if(track){
+      const u=clamp((now-track.start)/track.duration);
+      let t=track.from+(track.to-track.from)*smooth(u);
+      if(playing){
+        const elapsed=track.offset+now-track.start;
+        t=elapsed<4000?smooth(elapsed/4000):1+smooth((elapsed-5700)/4000);
+        if(elapsed>=9700)stop();
+      }else if(u>=1)stop();
+      screen.scrollTop=t*distance()/2;
+    }
+    render();
+    if(track)request();
+  }
+  function request(){if(!frame)frame=requestAnimationFrame(tick)}
+  function go(to){
+    stop();
+    if(reduced.matches){screen.scrollTop=to*distance()/2;render();return}
+    track={from:position(),to,start:performance.now(),duration:1100*Math.max(.5,Math.abs(position()-to))};
+    request();
+  }
+  let roleIndex=0,roleTimer;
+  const role=$('.role span');
+  function updateRoleTimer(active){
+    if(!active||document.hidden||reduced.matches){
+      clearInterval(roleTimer);
+      roleTimer=null;
+    }else if(!roleTimer){
+      roleTimer=setInterval(()=>{
+        const list=roles[keys[area]];
+        roleIndex=(roleIndex+1)%list.length;
+        role.textContent=list[roleIndex];
+        role.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:460});
+      },2900);
+    }
+  }
+  function select(i){
+    area=i;
+    roleIndex=0;
+    updateRoleTimer(false);
+    role.textContent=roles[keys[i]][0];
+    $('.role').hidden=false;
+    pages[1].querySelector('.desc').textContent=copy[i];
+  }
+  sectors.forEach((el,i)=>el.onclick=()=>{select(i);go(1)});
+  all('[data-page]').forEach(el=>el.onclick=()=>go(+el.dataset.page));
+  function followHash(){
+    const hash=location.hash.slice(1);
+    if(keys.includes(hash)){select(keys.indexOf(hash));go(1)}
+    else if(hash==='focus')go(1);
+    else if(hash==='about'||hash==='contact')go(2);
+    else if(hash==='top')go(0);
+  }
+  window.addEventListener('hashchange',followHash);
+  document.addEventListener('visibilitychange',()=>{stop();request()});
+  play.onclick=()=>{
+    if(playing){stop();return}
+    if(reduced.matches){go((Math.round(position())+1)%3);return}
+    let t=position();
+    if(t>1.99)t=0;
+    const portion=t>1?t-1:t;
+    const offset=(t>1?5700:0)+4000*(.5-Math.sin(Math.asin(1-2*portion)/3));
+    playing=true;
+    track={offset,start:performance.now(),from:t,to:2,duration:9700};
+    play.setAttribute('aria-pressed','true');play.title='Pause page tour';play.setAttribute('aria-label',play.title);
+    request();
+  };
+  for(const event of ['touchstart','wheel','keydown'])window.addEventListener(event,e=>{if(!play.contains(e.target))stop()},{passive:true});
+  window.addEventListener('scroll',request,{passive:true});
+  reduced.addEventListener('change',()=>{stop();render()});
+  select(0);
+  if(ctx&&river){texture();project()}
+  resize();
+  followHash();
+  window.addEventListener('resize',resize);
+  if('ResizeObserver' in window)new ResizeObserver(resize).observe($('.frame'));
+})();
+</script>
+</body>
 </html>
